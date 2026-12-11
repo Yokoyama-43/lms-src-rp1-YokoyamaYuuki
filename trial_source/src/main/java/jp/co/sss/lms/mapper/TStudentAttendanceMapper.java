@@ -1,5 +1,6 @@
 package jp.co.sss.lms.mapper;
 
+import java.sql.Timestamp;
 import java.util.Date;
 import java.util.List;
 
@@ -65,4 +66,7 @@ public interface TStudentAttendanceMapper {
 	 */
 	Boolean update(TStudentAttendance tStudentAttendance);
 
+	// 【編集】勤怠情報（受講生入力）未入力件数取得
+	Integer notEnterCount(@Param("lmsUserId") Integer lmsUserId,
+			@Param("deleteFlg") Short deleteFlg, @Param("trainingDate") Timestamp trainingDate);
 }

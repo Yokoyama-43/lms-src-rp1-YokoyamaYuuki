@@ -85,5 +85,17 @@
 			blank_time = #{blankTime}
 		WHERE student_attendance_id = #{studentAttendanceId}
 	</update>
+	
+	<!-- 編集 勤怠情報（受講生入力）未入力件数取得-->
+	<select id="notEnterCount" resultType="jp.co.sss.lms.entity.TStudentAttendance">
+		SELECT COUNT(*)
+		FROM t_student_attendance
+		WHERE t_student_attendance.lms_user_id = #{lmsUserId}
+			AND t_student_attendance.delete_flg = #{deleteFlg}
+			AND t_student_attendance.training_date <![CDATA[ < ]]> #{trainingDate}
+			AND t_student_attendance.status != 1
+			AND (t_student_attendance.training_start_time = '' OR t_student_attendance.training_end_time = '' 
+				OR t_student_attendance.training_start_time IS NULL OR t_student_attendance.training_end_time IS NULL)
+	</select>
 
 </mapper>

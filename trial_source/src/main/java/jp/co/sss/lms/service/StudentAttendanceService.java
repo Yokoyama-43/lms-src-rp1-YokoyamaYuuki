@@ -1,5 +1,6 @@
 package jp.co.sss.lms.service;
 
+import java.sql.Timestamp;
 import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -43,7 +44,7 @@ public class StudentAttendanceService {
 	private LoginUserDto loginUserDto;
 	@Autowired
 	private TStudentAttendanceMapper tStudentAttendanceMapper;
-
+	
 	/**
 	 * 勤怠一覧情報取得
 	 * 
@@ -334,4 +335,14 @@ public class StudentAttendanceService {
 		return messageUtil.getMessage(Constants.PROP_KEY_ATTENDANCE_UPDATE_NOTICE);
 	}
 
+	// 【編集】過去日の未入力チェック
+	public Boolean notEnterCheck() throws ParseException{
+		Integer lmsId = loginUserDto.getLmsUserId();
+		Timestamp now = new Timestamp(System.currentTimeMillis());
+		if(0 < tStudentAttendanceMapper.notEnterCount(lmsId, (short)0, now)) {
+			return true;
+		} else {
+			return false;
+		}
+	}
 }
