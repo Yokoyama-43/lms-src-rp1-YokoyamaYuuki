@@ -86,6 +86,13 @@
 			const minutes = ('0' + today.getMinutes()).slice(-2);
 			return hours + ':' + minutes;
 		}
+		// 【編集】未入力ダイアログ表示処理
+		window.addEventListener('DOMContentLoaded',function () {
+			const unEnterFlag = /*[[${unEnterFlag}]]*/false;
+			if(unEnterFlag){
+				alert('過去日の勤怠に未入力があります。');
+			}
+		});
 	</script>
 
 </body>

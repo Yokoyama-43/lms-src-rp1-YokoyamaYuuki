@@ -1,7 +1,7 @@
 package jp.co.sss.lms.service;
 
-import java.sql.Timestamp;
 import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -337,9 +337,11 @@ public class StudentAttendanceService {
 
 	// 【編集】過去日の未入力チェック
 	public Boolean notEnterCheck() throws ParseException{
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 		Integer lmsId = loginUserDto.getLmsUserId();
-		Timestamp now = new Timestamp(System.currentTimeMillis());
-		if(0 < tStudentAttendanceMapper.notEnterCount(lmsId, (short)0, now)) {
+		Date now = new Date();
+		String strNow = sdf.format(now);
+		if(0 < tStudentAttendanceMapper.notEnterCount(lmsId, (short)0, sdf.parse(strNow))) {
 			return true;
 		} else {
 			return false;
