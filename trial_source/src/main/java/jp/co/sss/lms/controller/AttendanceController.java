@@ -14,14 +14,13 @@ import jp.co.sss.lms.dto.AttendanceManagementDto;
 import jp.co.sss.lms.dto.LoginUserDto;
 import jp.co.sss.lms.form.AttendanceForm;
 import jp.co.sss.lms.service.StudentAttendanceService;
-import jp.co.sss.lms.service.UserService;
 import jp.co.sss.lms.util.Constants;
 import jp.co.sss.lms.util.LoginUserUtil;
 
 /**
  * 勤怠管理コントローラ
  * 
- * @author 東京ITスクール
+ * @author 東京ITスクール Task.25
  */
 @Controller
 @RequestMapping("/attendance")
@@ -31,16 +30,15 @@ public class AttendanceController {
 	private StudentAttendanceService studentAttendanceService;
 	@Autowired
 	private LoginUserDto loginUserDto;
-	
+
+	// 横山侑紀 – Task.25
 	// 【編集】フィールド追加
 	@Autowired
 	private LoginUserUtil loginUserUtil;
-	@Autowired
-	private UserService userService;
 
 	/**
 	 * 勤怠管理画面 初期表示
-	 * 
+	 * @author 東京ITスクール Task.25
 	 * @param lmsUserId
 	 * @param courseId
 	 * @param model
@@ -48,14 +46,15 @@ public class AttendanceController {
 	 * @throws ParseException
 	 */
 	@RequestMapping(path = "/detail", method = RequestMethod.GET)
-	public String index(Model model) throws ParseException{
+	public String index(Model model) throws ParseException {
 		// 勤怠一覧の取得
 		List<AttendanceManagementDto> attendanceManagementDtoList = studentAttendanceService
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
-		
+
+		// 横山侑紀 – Task.25
 		// 【編集】過去日が未入力の場合の表示機能
-		if(loginUserUtil.isStudent()) {
+		if (loginUserUtil.isStudent()) {
 			boolean unEnterFlag = studentAttendanceService.notEnterCheck();
 			model.addAttribute("unEnterFlag", unEnterFlag);
 		}
@@ -65,7 +64,7 @@ public class AttendanceController {
 
 	/**
 	 * 勤怠管理画面 『出勤』ボタン押下
-	 * 
+	 * @author 東京ITスクール Task.25
 	 * @param model
 	 * @return 勤怠管理画面
 	 */
@@ -90,7 +89,7 @@ public class AttendanceController {
 
 	/**
 	 * 勤怠管理画面 『退勤』ボタン押下
-	 * 
+	 * @author 東京ITスクール Task.25
 	 * @param model
 	 * @return 勤怠管理画面
 	 */
@@ -115,7 +114,7 @@ public class AttendanceController {
 
 	/**
 	 * 勤怠管理画面 『勤怠情報を直接編集する』リンク押下
-	 * 
+	 * @author 東京ITスクール Task.25
 	 * @param model
 	 * @return 勤怠情報直接変更画面
 	 */
@@ -135,7 +134,7 @@ public class AttendanceController {
 
 	/**
 	 * 勤怠情報直接変更画面 『更新』ボタン押下
-	 * 
+	 * @author 東京ITスクール Task.25
 	 * @param attendanceForm
 	 * @param model
 	 * @param result

@@ -86,6 +86,7 @@
 		WHERE student_attendance_id = #{studentAttendanceId}
 	</update>
 	
+	<!-- 横山侑紀 – Task.25 -->
 	<!-- 編集 勤怠情報（受講生入力）未入力件数取得-->
 	<select id="notEnterCount" resultType="Integer">
 		SELECT COUNT(*)
@@ -94,8 +95,10 @@
 			AND t_student_attendance.delete_flg = #{deleteFlg}
 			AND t_student_attendance.training_date <![CDATA[ < ]]> #{trainingDate}
 			AND t_student_attendance.status != 1
-			AND (t_student_attendance.training_start_time = '' OR t_student_attendance.training_end_time = '' 
-				OR t_student_attendance.training_start_time IS NULL OR t_student_attendance.training_end_time IS NULL)
+			AND (t_student_attendance.training_start_time = '' 
+				OR t_student_attendance.training_end_time = '' 
+				OR t_student_attendance.training_start_time IS NULL 
+				OR t_student_attendance.training_end_time IS NULL)
 	</select>
 
 </mapper>

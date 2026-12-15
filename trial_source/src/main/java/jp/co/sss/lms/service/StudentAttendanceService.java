@@ -27,7 +27,7 @@ import jp.co.sss.lms.util.TrainingTime;
 /**
  * 勤怠情報（受講生入力）サービス
  * 
- * @author 東京ITスクール
+ * @author 東京ITスクール Task.25
  */
 @Service
 public class StudentAttendanceService {
@@ -44,10 +44,10 @@ public class StudentAttendanceService {
 	private LoginUserDto loginUserDto;
 	@Autowired
 	private TStudentAttendanceMapper tStudentAttendanceMapper;
-	
+
 	/**
 	 * 勤怠一覧情報取得
-	 * 
+	 * @author 東京ITスクール Task.25
 	 * @param courseId
 	 * @param lmsUserId
 	 * @return 勤怠管理画面用DTOリスト
@@ -76,7 +76,7 @@ public class StudentAttendanceService {
 
 	/**
 	 * 出退勤更新前のチェック
-	 * 
+	 * @author 東京ITスクール Task.25
 	 * @param attendanceType
 	 * @return エラーメッセージ
 	 */
@@ -126,7 +126,7 @@ public class StudentAttendanceService {
 
 	/**
 	 * 出勤ボタン処理
-	 * 
+	 * @author 東京ITスクール Task.25
 	 * @return 完了メッセージ
 	 */
 	public String setPunchIn() {
@@ -175,7 +175,7 @@ public class StudentAttendanceService {
 
 	/**
 	 * 退勤ボタン処理
-	 * 
+	 * @author 東京ITスクール Task.25
 	 * @return 完了メッセージ
 	 */
 	public String setPunchOut() {
@@ -207,7 +207,7 @@ public class StudentAttendanceService {
 
 	/**
 	 * 勤怠フォームへ設定
-	 * 
+	 * @author 東京ITスクール Task.25
 	 * @param attendanceManagementDtoList
 	 * @return 勤怠編集フォーム
 	 */
@@ -260,7 +260,7 @@ public class StudentAttendanceService {
 
 	/**
 	 * 勤怠登録・更新処理
-	 * 
+	 * @author 東京ITスクール Task.25
 	 * @param attendanceForm
 	 * @return 完了メッセージ
 	 * @throws ParseException
@@ -335,14 +335,22 @@ public class StudentAttendanceService {
 		return messageUtil.getMessage(Constants.PROP_KEY_ATTENDANCE_UPDATE_NOTICE);
 	}
 
+	/**
+	 * 過去日の未入力チェック処理、現在ユーザー情報取得
+	 * @author 東京ITスクール Task.25
+	 * @return truefalseフラグ
+	 * @throws ParseException
+	 */
+	// 横山侑紀 – Task.25
 	// 【編集】過去日の未入力チェック
-	public Boolean notEnterCheck() throws ParseException{
-		// formatすることで入っているDate情報のうち使いたいものだけを取り出している
-		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+	public Boolean notEnterCheck() throws ParseException {
 		Integer lmsId = loginUserDto.getLmsUserId();
+		// formatすることで入っているDate情報のうち使いたいものだけを取り出している
+		// 英字の大文字小文字を適当に変えると動作しなくなるので注意
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 		Date now = new Date();
 		String strNow = sdf.format(now);
-		if(0 < tStudentAttendanceMapper.notEnterCount(lmsId, (short)0, sdf.parse(strNow))) {
+		if (0 < tStudentAttendanceMapper.notEnterCount(lmsId, (short) 0, sdf.parse(strNow))) {
 			return true;
 		} else {
 			return false;

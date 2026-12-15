@@ -12,14 +12,14 @@ import jp.co.sss.lms.entity.TStudentAttendance;
 /**
  * 勤怠情報（受講生入力）テーブルマッパー
  * 
- * @author 東京ITスクール
+ * @author 東京ITスクール Task.25
  */
 @Mapper
 public interface TStudentAttendanceMapper {
 
 	/**
 	 * 勤怠情報（受講生入力）取得（LMSユーザーID）
-	 * 
+	 * @author 東京ITスクール Task.25
 	 * @param lmsUserId
 	 * @param deleteFlg
 	 * @return 勤怠情報（受講生入力）エンティティ
@@ -29,7 +29,7 @@ public interface TStudentAttendanceMapper {
 
 	/**
 	 * 勤怠情報（受講生入力）取得（LMSユーザーID＆日付）
-	 * 
+	 * @author 東京ITスクール Task.25
 	 * @param lmsUserId
 	 * @param trainingDate
 	 * @param deleteFlg
@@ -40,7 +40,7 @@ public interface TStudentAttendanceMapper {
 
 	/**
 	 * 勤怠管理画面用DTOリスト取得
-	 * 
+	 * @author 東京ITスクール Task.25
 	 * @param courseId
 	 * @param lmsUserId
 	 * @param deleteFlg
@@ -59,12 +59,21 @@ public interface TStudentAttendanceMapper {
 
 	/**
 	 * 勤怠情報（受講生入力）更新
-	 * 
+	 * @author 東京ITスクール Task.25
 	 * @param tStudentAttendance
 	 * @return 更新結果
 	 */
 	Boolean update(TStudentAttendance tStudentAttendance);
 
+	/**
+	 * 勤怠情報（受講生入力）未入力件数取得
+	 * @author 東京ITスクール Task.25
+	 * @param lmsUserId
+	 * @param deleteFlg
+	 * @param trainingDate
+	 * @return 勤怠管理(受講生)テーブルエンティティ
+	 */
+	// 横山侑紀 – Task.25
 	// 【編集】勤怠情報（受講生入力）未入力件数取得
 	Integer notEnterCount(@Param("lmsUserId") Integer lmsUserId,
 			@Param("deleteFlg") Short deleteFlg, @Param("trainingDate") Date trainingDate);
