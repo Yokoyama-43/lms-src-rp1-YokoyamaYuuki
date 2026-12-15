@@ -87,6 +87,7 @@
 			return hours + ':' + minutes;
 		}
 		// 【編集】未入力ダイアログ表示処理
+		// DOMContentLoaded = ページを開いたときに走る処理
 		window.addEventListener('DOMContentLoaded',function () {
 			const unEnterFlag = /*[[${unEnterFlag}]]*/false;
 			if(unEnterFlag){

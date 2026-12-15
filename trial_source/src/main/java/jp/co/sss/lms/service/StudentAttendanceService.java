@@ -337,6 +337,7 @@ public class StudentAttendanceService {
 
 	// 【編集】過去日の未入力チェック
 	public Boolean notEnterCheck() throws ParseException{
+		// formatすることで入っているDate情報のうち使いたいものだけを取り出している
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 		Integer lmsId = loginUserDto.getLmsUserId();
 		Date now = new Date();
