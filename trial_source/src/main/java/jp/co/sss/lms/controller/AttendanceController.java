@@ -20,7 +20,7 @@ import jp.co.sss.lms.util.LoginUserUtil;
 /**
  * 勤怠管理コントローラ
  * 
- * @author 東京ITスクール Task.25
+ * @author 東京ITスクール
  */
 @Controller
 @RequestMapping("/attendance")
@@ -38,7 +38,7 @@ public class AttendanceController {
 
 	/**
 	 * 勤怠管理画面 初期表示
-	 * @author 東京ITスクール Task.25
+	 * 
 	 * @param lmsUserId
 	 * @param courseId
 	 * @param model
@@ -64,7 +64,7 @@ public class AttendanceController {
 
 	/**
 	 * 勤怠管理画面 『出勤』ボタン押下
-	 * @author 東京ITスクール Task.25
+	 * 
 	 * @param model
 	 * @return 勤怠管理画面
 	 */
@@ -89,7 +89,7 @@ public class AttendanceController {
 
 	/**
 	 * 勤怠管理画面 『退勤』ボタン押下
-	 * @author 東京ITスクール Task.25
+	 * 
 	 * @param model
 	 * @return 勤怠管理画面
 	 */
@@ -114,7 +114,7 @@ public class AttendanceController {
 
 	/**
 	 * 勤怠管理画面 『勤怠情報を直接編集する』リンク押下
-	 * @author 東京ITスクール Task.25
+	 * 
 	 * @param model
 	 * @return 勤怠情報直接変更画面
 	 */
@@ -134,7 +134,7 @@ public class AttendanceController {
 
 	/**
 	 * 勤怠情報直接変更画面 『更新』ボタン押下
-	 * @author 東京ITスクール Task.25
+	 * 
 	 * @param attendanceForm
 	 * @param model
 	 * @param result
